@@ -80,6 +80,7 @@ input[type=date]::-webkit-datetime-edit{color:var(--text);line-height:21px;paddi
 input[type=date]:invalid::-webkit-datetime-edit{color:var(--muted)}
 input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 
 /* GÜN KUTUSU */
 .gunbox{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #fde68a;border-radius:16px;padding:16px 18px;margin:14px 0;display:flex;align-items:center;gap:16px;box-shadow:0 4px 16px rgba(217,119,6,.12)}
@@ -259,6 +260,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 <div class="sec">Müşteri</div>
 <div class="card">
   <div class="f"><label>Beyanname / Şase / Takrir No <span style="color:var(--muted);font-weight:400;font-size:11px">(araç başına IM + Şase)</span></label><div id="bnwrap0"></div></div>
+  <div class="f"><label>Dilekçe No</label><input class="fi" type="text" id="dil0" placeholder="Dilekçe no..."></div>
   <div class="f"><label>İthalatçı Firma / Ad Soyad</label><input class="fi" type="text" id="fi0" placeholder="Firma adı..." list="firmaList" autocomplete="off"></div>
   <div class="f"><label>TC / Vergi No</label><input class="fi" type="text" id="vn0" placeholder="Vergi no..."></div>
 </div>
@@ -349,6 +351,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 <div class="sec">Müşteri</div>
 <div class="card">
   <div class="f"><label>Beyanname / Şase / Takrir No <span style="color:var(--muted);font-weight:400;font-size:11px">(araç başına IM + Şase)</span></label><div id="bnwrap1"></div></div>
+  <div class="f"><label>Dilekçe No</label><input class="fi" type="text" id="dil1" placeholder="Dilekçe no..."></div>
   <div class="f"><label>İthalatçı Firma / Ad Soyad</label><input class="fi" type="text" id="fi1" placeholder="Firma adı..." list="firmaList" autocomplete="off"></div>
   <div class="f"><label>TC / Vergi No</label><input class="fi" type="text" id="vn1" placeholder="Vergi no..."></div>
 </div>
@@ -439,6 +442,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 <div class="sec">Müşteri</div>
 <div class="card">
   <div class="f"><label>Beyanname / Şase / Takrir No <span style="color:var(--muted);font-weight:400;font-size:11px">(araç başına IM + Şase)</span></label><div id="bnwrap2"></div></div>
+  <div class="f"><label>Dilekçe No</label><input class="fi" type="text" id="dil2" placeholder="Dilekçe no..."></div>
   <div class="f"><label>İthalatçı Firma / Ad Soyad</label><input class="fi" type="text" id="fi2" placeholder="Firma adı..." list="firmaList" autocomplete="off"></div>
   <div class="f"><label>TC / Vergi No</label><input class="fi" type="text" id="vn2" placeholder="Vergi no..."></div>
 </div>
@@ -529,6 +533,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 <div class="sec">Müşteri</div>
 <div class="card">
   <div class="f"><label>Beyanname / Şase / Takrir No <span style="color:var(--muted);font-weight:400;font-size:11px">(araç başına IM + Şase)</span></label><div id="bnwrap3"></div></div>
+  <div class="f"><label>Dilekçe No</label><input class="fi" type="text" id="dil3" placeholder="Dilekçe no..."></div>
   <div class="f"><label>İthalatçı Firma / Ad Soyad</label><input class="fi" type="text" id="fi3" placeholder="Firma adı..." list="firmaList" autocomplete="off"></div>
   <div class="f"><label>TC / Vergi No</label><input class="fi" type="text" id="vn3" placeholder="Vergi no..."></div>
 </div>
@@ -696,14 +701,15 @@ function bnRowlariYap(p){
   var wrap=G("bnwrap"+p); if(!wrap) return;
   var ad=Math.max(1,parseInt(G("ad"+p).value)||1);
   var eski=[];
-  for(var i=0;;i++){ var im=G("im"+p+"_"+i),sn=G("sn"+p+"_"+i); if(!im&&!sn) break; eski.push({im:im?im.value:"",sn:sn?sn.value:""}); }
+  for(var i=0;;i++){ var im=G("im"+p+"_"+i),an=G("an"+p+"_"+i),sn=G("sn"+p+"_"+i); if(!im&&!an&&!sn) break; eski.push({im:im?im.value:"",an:an?an.value:"",sn:sn?sn.value:""}); }
   var h="";
   for(var i=0;i<ad;i++){
-    var e=eski[i]||{im:"",sn:""};
+    var e=eski[i]||{im:"",an:"",sn:""};
     var etk = ad>1 ? "<div style='font-size:11px;color:var(--muted);margin:8px 0 2px'>"+(i+1)+". Araç</div>" : "";
     h+= etk
-      +"<div class='f2'>"
+      +"<div class='f3'>"
       +"<div class='f'><input class='fi' type='text' id='im"+p+"_"+i+"' placeholder='Beyanname / IM No' value=\""+bnEsc(e.im)+"\"></div>"
+      +"<div class='f'><input class='fi' type='text' id='an"+p+"_"+i+"' placeholder='AN No' value=\""+bnEsc(e.an)+"\"></div>"
       +"<div class='f'><input class='fi' type='text' id='sn"+p+"_"+i+"' placeholder='Şase No' value=\""+bnEsc(e.sn)+"\"></div>"
       +"</div>";
   }
@@ -711,14 +717,16 @@ function bnRowlariYap(p){
 }
 function bnTopla(p){
   var ad=Math.max(1,parseInt(G("ad"+p).value)||1);
-  var ims=[],sns=[],ozet=[];
+  var ims=[],ans=[],sns=[],ozet=[];
   for(var i=0;i<ad;i++){
     var im=((G("im"+p+"_"+i)||{}).value||"").trim();
+    var an=((G("an"+p+"_"+i)||{}).value||"").trim();
     var sn=((G("sn"+p+"_"+i)||{}).value||"").trim();
-    ims.push(im); sns.push(sn);
-    if(im||sn){ ozet.push("IM-"+(im?im.slice(-4):"....")+" / ŞASE-"+(sn?sn.slice(-6):"......")); }
+    ims.push(im); ans.push(an); sns.push(sn);
+    if(im||an||sn){ ozet.push("IM-"+(im?im.slice(-4):"....")+(an?" / AN-"+an.slice(-4):"")+" / ŞASE-"+(sn?sn.slice(-6):"......")); }
   }
-  return { beyanname: ims.join("|"), sasi: sns.join("|"), ozet: ozet.join("   ") };
+  var dil=((G("dil"+p)||{}).value||"").trim();
+  return { beyanname: ims.join("|"), an: ans.join("|"), sasi: sns.join("|"), dilekce: dil, ozet: ozet.join("   ") };
 }
 
 // ══ FİRMA DEFTERİ — firma adı ↔ vergi no ═══════════════════════════
@@ -821,7 +829,7 @@ function printDoc(p){
   var _eu=ekUcretler(cikisYili(p));
   var gu=SG[p]?_eu.giris*ad:0,yu=SY[p]?_eu.yukleme*ad:0;
   var kdv=Math.round((ard+gu+yu)*kv/100),tot=ard+gu+yu+kdv;
-  var bn=bnTopla(p).ozet,fi=G("fi"+p).value,vn=G("vn"+p).value;
+  var _bnp=bnTopla(p),bn=_bnp.ozet,dil=_bnp.dilekce,fi=G("fi"+p).value,vn=G("vn"+p).value;
   var dz=G("dz"+p).value,du=G("du"+p).value,tz=G("tz"+p).value,tu=G("tu"+p).value;
   var baslik=BASLIKLAR[p];
   var BANLAR=["1-20 Gün","21-50 Gün","51-80 Gün","81 gün ve sonrası"];
@@ -849,6 +857,7 @@ function printDoc(p){
     +"<tr><td style='"+ETK+"'>TOPLAM GÜN</td><td style='"+TDB+"'>"+gun+"</td></tr>"
     +"<tr><td style='"+ETK+"'>ARAÇ ADETİ</td><td style='"+TDB+"'>"+ad+"</td></tr>"
     +"<tr><td style='"+ETK+"'>BEYANNAME/ŞASE NO:</td><td style='"+TDL+"'>"+(bn||"")+"</td></tr>"
+    +(dil?"<tr><td style='"+ETK+"'>DİLEKÇE NO:</td><td style='"+TDL+"'>"+dil+"</td></tr>":"")
     +"<tr><td style='"+ETK+"'>İTHALATÇI FİRMA:</td><td style='"+TDL+"'>"+(fi||"")+"</td></tr>"
     +"<tr><td style='"+ETK+"'>TC/VERGİ NO:</td><td style='"+TDL+"'>"+(vn||"")+"</td></tr>"
     +"</table>"
@@ -919,7 +928,9 @@ function gasUret(p){
   var qBase="?action=create"
     +"&firma="+encodeURIComponent(G("fi"+p).value||"")
     +"&beyanname="+encodeURIComponent(_bn.beyanname)
+    +"&an="+encodeURIComponent(_bn.an)
     +"&sasi="+encodeURIComponent(_bn.sasi)
+    +"&dilekceNo="+encodeURIComponent(_bn.dilekce)
     +"&vergiNo="+encodeURIComponent(G("vn"+p).value||"")
     +"&evrakLink="+encodeURIComponent(ARDIYE_KLASOR)
     +"&girisTarihi="+encodeURIComponent(FD(gi))
