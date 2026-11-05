@@ -6,6 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ardiye">
 <title>Ardiye Hesap Tablosu</title>
+<!-- PDF motoru: önceden yüklenir ki PDF üretimi (iframe) önbellekten anında başlasın -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <style>
 :root{
   --bg:#eef2ff;
@@ -326,7 +328,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="brow">
-  <button class="btn bpr" id="gs0" style="background:#0f766e;border-color:#0f766e">📊 &nbsp;Portal Şablonu (Excel+PDF)</button>
+  <button class="btn bpr" id="gs0" style="background:#0f766e;border-color:#0f766e">📄 &nbsp;PDF Oluştur (Resmî Şablon)</button>
 </div>
 
 </div></div>
@@ -417,7 +419,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="brow">
-  <button class="btn bpr" id="gs1" style="background:#0f766e;border-color:#0f766e">📊 &nbsp;Portal Şablonu (Excel+PDF)</button>
+  <button class="btn bpr" id="gs1" style="background:#0f766e;border-color:#0f766e">📄 &nbsp;PDF Oluştur (Resmî Şablon)</button>
 </div>
 
 </div></div>
@@ -508,7 +510,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="brow">
-  <button class="btn bpr" id="gs2" style="background:#0f766e;border-color:#0f766e">📊 &nbsp;Portal Şablonu (Excel+PDF)</button>
+  <button class="btn bpr" id="gs2" style="background:#0f766e;border-color:#0f766e">📄 &nbsp;PDF Oluştur (Resmî Şablon)</button>
 </div>
 
 </div></div>
@@ -599,7 +601,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="brow">
-  <button class="btn bpr" id="gs3" style="background:#0f766e;border-color:#0f766e">📊 &nbsp;Portal Şablonu (Excel+PDF)</button>
+  <button class="btn bpr" id="gs3" style="background:#0f766e;border-color:#0f766e">📄 &nbsp;PDF Oluştur (Resmî Şablon)</button>
 </div>
 
 </div></div>
@@ -995,9 +997,13 @@ function gasUret(p){
 // takilmiyor (JSONP cevabi ~15 sn sonra geldigi icin otomatik acma
 // engelleniyordu). base64 gelmezse eski Drive linki yedek olarak devrede.
 function ciktiPaneli(res){
-  var ad=(res.dosyaAdi||"Ardiye_Hesap")+".pdf";
+  var ad=res.dosyaAdiTam || ((res.dosyaAdi||"Ardiye_Hesap")+".pdf");
   var blobUrl="", dosya=null;
-  if(res.pdfBase64){
+  if(res.pdfBlob){
+    // Cihazda (iframe motoru) üretilen PDF
+    blobUrl=URL.createObjectURL(res.pdfBlob);
+    try{ dosya=new File([res.pdfBlob],ad,{type:"application/pdf"}); }catch(e){}
+  } else if(res.pdfBase64){
     try{
       var ikili=atob(res.pdfBase64), n=ikili.length, dizi=new Uint8Array(n);
       for(var i=0;i<n;i++) dizi[i]=ikili.charCodeAt(i);
@@ -1025,6 +1031,14 @@ function ciktiPaneli(res){
   alt.style.cssText="font-size:12px;color:#666;margin-bottom:14px;word-break:break-all";
   alt.textContent=ad;
   kt.appendChild(alt);
+  if(res.arsivDurumId){
+    // Drive yedeği arka planda sürer; durumu burada güncellenir, kullanıcı beklemez
+    var ars=document.createElement("div");
+    ars.id=res.arsivDurumId;
+    ars.style.cssText="font-size:12px;color:#666;margin:-8px 0 10px";
+    ars.textContent="☁ Drive yedeği arka planda gönderiliyor…";
+    kt.appendChild(ars);
+  }
 
   function kapatPanel(){
     if(ov.parentNode) ov.parentNode.removeChild(ov);
@@ -1065,6 +1079,196 @@ function ciktiPaneli(res){
   ov.onclick=function(e){ if(e.target===ov) kapatPanel(); };
   document.body.appendChild(ov);
   document.body.style.overflow="hidden";
+}
+
+// ══ RESMÎ ŞABLON + PDF MOTORU (GümrükPortal v125 ile birebir aynı kod) ══════
+// Şablon HTML'i: tam yatay A4 sayfa (297×210 mm, 12/15 mm kenar). Sütun ve satır oranları
+// e-tablo şablonunun (AÇIK_ARDİYE A-F) ve GAS çıktısının oranlarıyla aynı; tablolar %100 genişlik, table-layout:fixed.
+// ⚠ Bu fonksiyon GümrükPortal (gemini pro.html, window.ardiyeSablonHtml) ile BİREBİR aynıdır; değişirse ikisini birlikte güncelle.
+// Opsiyonel: v.baslik, v.duzenleyen, v.duzenleyenUnvan, v.tahsilat, v.tahsilatUnvan (verilmezse resmî şablondaki değerler).
+window.ardiyeSablonHtml = function(v) {
+    let esc = function(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+    let N = function(n) { return Number(n || 0).toLocaleString('tr-TR', { maximumFractionDigits: 0 }); };
+    let TL = function(n) { return Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' TL'; };
+    let F = "font-family:Calibri,Carlito,'Segoe UI',Arial,sans-serif;";
+    let H = 'border:1px solid #000;padding:0 5px;height:20px;font-size:13px;font-weight:700;line-height:1.1;vertical-align:middle;overflow:hidden;word-wrap:break-word;';
+    let C = H + 'text-align:center;', R = H + 'text-align:right;', K = 'color:#e00000;';
+    // A-F sütun genişlikleri (şablon: 540/386/321/258/173/360)
+    let kol6 = '<colgroup><col style="width:26.52%"><col style="width:18.92%"><col style="width:15.76%"><col style="width:12.67%"><col style="width:8.47%"><col style="width:17.66%"></colgroup>';
+    let kol5 = '<colgroup><col style="width:32.21%"><col style="width:22.98%"><col style="width:19.13%"><col style="width:15.39%"><col style="width:10.29%"></colgroup>';
+    let bant = v.bantlar.map(function(b) {
+        return '<tr><td style="' + C + '">' + b.etiket + '</td><td style="' + C + '">' + N(b.birim) + '</td><td style="' + C + '">' + b.gun + '</td>' +
+            '<td style="' + R + '">' + N(b.tutar) + '</td><td style="' + H + '"></td><td style="' + H + '"></td></tr>';
+    }).join('');
+    let ek = function(ad, birim, adt, tutar) {
+        return '<tr><td style="' + C + '">' + ad + '</td><td style="' + C + '">' + N(birim) + '</td><td style="' + C + K + '">' + adt + '</td>' +
+            '<td style="' + R + '">' + N(tutar) + '</td><td style="' + C + '">0%</td><td style="' + C + '">' + TL(tutar) + '</td></tr>';
+    };
+    let bilgi = function(etk, deger) {
+        return '<tr><td style="' + C + 'height:21px;">' + etk + '</td><td colspan="4" style="' + H + 'height:21px;text-align:left;padding-left:3px;">' + esc(deger) + '</td></tr>';
+    };
+    let imza = 'text-align:center;font-size:13px;font-weight:700;line-height:20px;padding:0;';
+    return '<div id="ardiye-sayfa" class="ardiye-sayfa" style="' + F + 'width:297mm;height:210mm;box-sizing:border-box;padding:12mm 15mm;margin:0;overflow:hidden;background:#ffffff;color:#000;">' +
+        '<div style="width:82.34%;box-sizing:border-box;border:1px solid #000;height:20px;padding:0 3px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:700;line-height:18px;">' + esc(v.baslik || 'ARDİYE ÜCRETİ HESAPLAMA TABLOSU') + '</div>' +
+        '<table style="margin-top:70px;width:82.34%;border-collapse:collapse;table-layout:fixed;">' + kol5 +
+        bilgi('GİRİŞ TARİHİ:', v.giris) + bilgi('ÇIKIŞ TARİHİ:', v.cikis) + bilgi('TOPLAM GÜN', v.gun) + bilgi('ARAÇ ADETİ', v.adet) +
+        bilgi('BEYANNAME/DİLEKÇE/ŞASE/TAKRİR NO:', v.beyanSasi) + bilgi('İTHALATÇI FİRMA /AD SOYAD', v.firma) + bilgi('TC/VERGİ NO :', v.vergiNo) +
+        '</table>' +
+        '<table style="margin-top:7px;width:100%;border-collapse:collapse;table-layout:fixed;">' + kol6 +
+        '<tr><td style="' + C + '">ARDİYE ÜCRETİ</td><td style="' + C + '">TUTAR</td><td style="' + C + '">GÜN</td><td style="' + H + '"></td><td style="' + C + '">KDV</td><td style="' + C + '">TOPLAM</td></tr>' +
+        bant +
+        '<tr><td style="' + C + '">TOPLAM</td><td style="' + H + '"></td><td style="' + C + K + '">ADET</td><td style="' + H + '"></td><td style="' + H + '"></td><td style="' + C + '">' + TL(v.ardiyeToplam) + '</td></tr>' +
+        ek('ARAÇ GİRİŞ ÇIKIŞ ÜCRETİ', v.girisBirim, v.girisAdet, v.girisTutar) +
+        ek('YÜKLEME-BOŞALTMA', v.yuklemeBirim, v.yuklemeAdet, v.yuklemeTutar) +
+        '<tr><td style="' + C + K + '">KDV</td><td style="' + H + '"></td><td style="' + H + '"></td><td style="' + H + '"></td><td style="' + C + '">' + (v.kdvOran || 0) + '%</td><td style="' + C + '">' + TL(v.kdvTutar) + '</td></tr>' +
+        '<tr><td style="' + C + '">TOPLAM</td><td style="' + H + '"></td><td style="' + H + '"></td><td style="' + H + '"></td><td style="' + H + '"></td><td style="' + C + '">' + TL(v.genelToplam) + '</td></tr>' +
+        '</table>' +
+        '<table style="margin-top:45px;border-collapse:collapse;table-layout:fixed;width:47.4%;margin-left:26.52%;">' +
+        '<colgroup><col style="width:39.9%"><col style="width:33.3%"><col style="width:26.8%"></colgroup>' +
+        '<tr><td style="' + imza + '">DÜZENLEYEN</td><td style="' + imza + '">TAHSİLATI YAPAN</td><td style="' + imza + '">ALINDI NO:</td></tr>' +
+        '<tr><td style="' + imza + 'padding-top:6px;">' + esc(v.duzenleyen == null ? 'Ali Yüksel' : v.duzenleyen) + '</td><td style="' + imza + 'padding-top:6px;">' + esc(v.tahsilat == null ? 'Damla Koç' : v.tahsilat) + '</td><td></td></tr>' +
+        '<tr><td style="' + imza + '">' + esc(v.duzenleyenUnvan == null ? 'Ambar Memuru' : v.duzenleyenUnvan) + '</td><td style="' + imza + '">' + esc(v.tahsilatUnvan == null ? 'Satış Memuru' : v.tahsilatUnvan) + '</td><td></td></tr>' +
+        '<tr><td style="' + imza + '">' + esc(v.imzaTarih) + '</td><td style="' + imza + '">' + esc(v.imzaTarih) + '</td><td></td></tr>' +
+        '</table></div>';
+};
+// Şablonu tek sayfa yatay A4 PDF'e çevirir → Promise<Blob>
+// Çizim portal sayfasında DEĞİL, ayrı bir iframe'de yapılır: portalın kaydırması (scrollY) ve
+// genel tablo/hücre stilleri şablona karışmaz. iframe'in kendisi sabit 0,0 konumunda ve görünmez.
+window.ardiyePdfBlob = function(v, dosyaAdi) {
+    let kaynak = (document.querySelector('script[src*="html2pdf"]') || {}).src || 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+    return new Promise(function(coz, red) {
+        let ifr = document.createElement('iframe');
+        ifr.setAttribute('aria-hidden', 'true');
+        ifr.setAttribute('tabindex', '-1');
+        ifr.style.cssText = 'position:fixed;top:0;left:0;width:1123px;height:794px;border:0;margin:0;padding:0;opacity:0;pointer-events:none;z-index:-9999;';
+        let bitti = false;
+        let son = function(hata, blob) {
+            if(bitti) return;
+            bitti = true;
+            clearTimeout(sure);
+            setTimeout(function() { if(ifr.parentNode) ifr.parentNode.removeChild(ifr); }, 0);
+            if(hata) red(hata); else coz(blob);
+        };
+        let sure = setTimeout(function() { son(new Error('PDF zaman aşımına uğradı')); }, 20000);
+        ifr.onload = function() {
+            try {
+                let w = ifr.contentWindow, sayfa = ifr.contentDocument.getElementById('ardiye-sayfa');
+                if(!w || typeof w.html2pdf !== 'function' || !sayfa) { son(new Error('PDF modülü yüklenemedi')); return; }
+                let opt = {
+                    margin: 0,
+                    filename: dosyaAdi || 'Ardiye_Hesap_Tablosu.pdf',
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0, windowWidth: 1122, x: 0, y: 0, backgroundColor: '#ffffff', logging: false },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
+                    pagebreak: { mode: [] }
+                };
+                w.html2pdf().set(opt).from(sayfa).toPdf().get('pdf').then(function(pdf) {
+                    // Her durumda tek sayfa: yuvarlama taşmasıyla oluşabilecek boş ikinci sayfa silinir
+                    while(pdf.getNumberOfPages() > 1) pdf.deletePage(pdf.getNumberOfPages());
+                    pdf.setProperties({ title: opt.filename });
+                    son(null, new Blob([pdf.output('arraybuffer')], { type: 'application/pdf' }));
+                }, function(e) { son(e || new Error('PDF üretilemedi')); });
+            } catch(e) { son(e); }
+        };
+        ifr.srcdoc = '<!doctype html><html><head><meta charset="utf-8">' +
+            '<style>html,body{margin:0;padding:0;background:#ffffff;}</style>' +
+            '<scr' + 'ipt src="' + kaynak + '"></scr' + 'ipt></head><body>' + window.ardiyeSablonHtml(v) + '</body></html>';
+        document.body.appendChild(ifr);
+    });
+};
+
+// ══ CİHAZDA PDF (anında) ════════════════════════════════════════════
+// Uygulama formundan şablon verisi: hesap, ekrandaki "Hesaplama Sonucu" ile aynı formüller.
+function arVeri(p){
+  var gi=G("gi"+p).value, ci=G("ci"+p).value;
+  var ad=Math.max(1,parseInt(G("ad"+p).value)||1), kv=SK[p]?20:0;
+  var yil=cikisYili(p), gun=nGun(gi,ci), bs=bantlar(gun,tarifeDizi(p,yil)), eu=ekUcretler(yil);
+  var ETIKET=["1-20 Gün","21-50 Gün","51-80 Gün","81 gün ve sonrası"];
+  var bant=bs.map(function(b,i){ return { etiket:ETIKET[i], birim:b.d, gun:b.u, tutar:b.s*ad }; });
+  var ard=bant.reduce(function(s,b){ return s+b.tutar; },0);
+  var girisAdet=SG[p]?ad:0, yuklemeAdet=SY[p]?ad:0;
+  var gu=eu.giris*girisAdet, yu=eu.yukleme*yuklemeAdet, kdv=Math.round((ard+gu+yu)*kv/100);
+  var bn=bnTopla(p);
+  // Beyanname/Dilekçe/Şase/Takrir satırı: araç özetleri (IM / AN / ŞASE) + varsa dilekçe no
+  var bs2=bn.ozet + (bn.dilekce ? (bn.ozet ? "   " : "") + "DİLEKÇE-" + bn.dilekce : "");
+  var sasiler=bn.sasi.split("|").map(function(s){ return s.toUpperCase().replace(/[^A-Z0-9]/g,""); });
+  var ilk=sasiler.filter(Boolean)[0]||"";
+  var dosyaAdi = !ilk ? (ad>1 ? "Coklu_Arac_Ardiye_Hesap_Tablosu.pdf" : "Ardiye_Hesap_Tablosu.pdf")
+    : ilk + (ad>1 ? "_ve_digerleri" : "") + "_Ardiye_Hesap_Tablosu.pdf";
+  // Tarihler resmî çıktıdaki gibi: künyede g.AA.yyyy, imzada GG.AA.yyyy
+  var kisa=function(v){ if(!v) return ""; var q=v.split("-"); return parseInt(q[2],10)+"."+q[1]+"."+q[0]; };
+  return {
+    baslik:BASLIKLAR[p], firma:G("fi"+p).value||"", vergiNo:G("vn"+p).value||"",
+    giris:kisa(gi), cikis:kisa(ci), imzaTarih:FD(ci), gun:gun, adet:ad, beyanSasi:bs2,
+    bantlar:bant, ardiyeToplam:ard,
+    girisBirim:eu.giris, girisAdet:girisAdet, girisTutar:gu,
+    yuklemeBirim:eu.yukleme, yuklemeAdet:yuklemeAdet, yuklemeTutar:yu,
+    kdvOran:kv, kdvTutar:kdv, genelToplam:ard+gu+yu+kdv,
+    duzenleyen:G("dz"+p).value||"", duzenleyenUnvan:G("du"+p).value||"",
+    tahsilat:G("tz"+p).value||"", tahsilatUnvan:G("tu"+p).value||"",
+    dosyaAdi:dosyaAdi
+  };
+}
+
+// Butona basınca: PDF cihazda üretilir (~0,3 sn), çıktı paneli açılır; Drive yedeği arka planda.
+function arPdfUret(p){
+  var gi=G("gi"+p).value, ci=G("ci"+p).value;
+  if(!gi||!ci){ alert("Giriş ve çıkış tarihini girin."); return; }
+  firmaKaydet(G("fi"+p).value, G("vn"+p).value);
+  var btn=G("gs"+p), eskiYazi=btn?btn.innerHTML:"";
+  if(btn){ btn.disabled=true; btn.innerHTML="⏳ &nbsp;PDF hazırlanıyor..."; }
+  var v=arVeri(p);
+  window.ardiyePdfBlob(v, v.dosyaAdi).then(function(blob){
+    if(btn){ btn.disabled=false; btn.innerHTML=eskiYazi; }
+    var durumId="arsivDurum_"+Date.now();
+    ciktiPaneli({ pdfBlob:blob, dosyaAdiTam:v.dosyaAdi, arsivDurumId:durumId });
+    arDriveArsiv(p, durumId);
+  }, function(hata){
+    // Cihazda üretilemezse eski yol: Apps Script şablonu
+    console.error("Cihazda PDF üretilemedi:", hata);
+    if(btn){ btn.disabled=false; btn.innerHTML=eskiYazi; }
+    gasUret(p);
+  });
+}
+
+// Drive yedeği: aynı şablon GAS'ta "Ardiye Belgeleri" klasörüne kaydedilir. Tek deneme, sessiz;
+// sonuç yalnız çıktı panelindeki küçük satırda görünür. Kullanıcı hiçbir şekilde beklemez.
+function arDriveArsiv(p, durumId){
+  var yaz=function(m){ var el=G(durumId); if(el) el.textContent=m; };
+  var gi=G("gi"+p).value, ci=G("ci"+p).value;
+  var ad=parseInt(G("ad"+p).value)||1, kv=SK[p]?20:0, yil=cikisYili(p);
+  var tf=tarifeDizi(p,yil), eu=ekUcretler(yil), bn=bnTopla(p);
+  var q="?action=create"
+    +"&firma="+encodeURIComponent(G("fi"+p).value||"")
+    +"&beyanname="+encodeURIComponent(bn.beyanname)
+    +"&an="+encodeURIComponent(bn.an)
+    +"&sasi="+encodeURIComponent(bn.sasi)
+    +"&dilekceNo="+encodeURIComponent(bn.dilekce)
+    +"&vergiNo="+encodeURIComponent(G("vn"+p).value||"")
+    +"&evrakLink="+encodeURIComponent(ARDIYE_KLASOR)
+    +"&girisTarihi="+encodeURIComponent(FD(gi))
+    +"&cikisTarihi="+encodeURIComponent(FD(ci))
+    +"&adet="+encodeURIComponent(ad)
+    +"&baslik="+encodeURIComponent(BASLIKLAR[p])
+    +"&tarife1="+tf[0].d+"&tarife2="+tf[1].d+"&tarife3="+tf[2].d+"&tarife4="+tf[3].d
+    +"&ucretGiris="+eu.giris+"&girisAdet="+(SG[p]?ad:0)
+    +"&ucretYukleme="+eu.yukleme+"&yuklemeAdet="+(SY[p]?ad:0)
+    +"&kdv="+kv
+    +"&duzenleyen="+encodeURIComponent(G("dz"+p).value||"")
+    +"&duzenleyenUnvan="+encodeURIComponent(G("du"+p).value||"")
+    +"&tahsilat="+encodeURIComponent(G("tz"+p).value||"")
+    +"&tahsilatUnvan="+encodeURIComponent(G("tu"+p).value||"");
+  var cb="ardiyeArsivCb_"+Date.now(), sc=document.createElement("script"), bitti=false;
+  var bitir=function(m){
+    if(bitti) return; bitti=true; clearTimeout(zaman); yaz(m);
+    try{ delete window[cb]; }catch(e){ window[cb]=undefined; }
+    if(sc.parentNode) sc.parentNode.removeChild(sc);
+  };
+  var zaman=setTimeout(function(){ bitir("☁ Drive yedeği yanıt vermedi (PDF'iniz hazır, etkilenmez)."); }, 90000);
+  window[cb]=function(res){ bitir(res&&res.success ? "☁ Drive'a yedeklendi ✓" : "☁ Drive yedeği yapılamadı (PDF'iniz hazır, etkilenmez)."); };
+  sc.onerror=function(){ bitir("☁ Drive yedeği: bağlantı yok (PDF'iniz hazır, etkilenmez)."); };
+  sc.src=ARDIYE_GAS+q+"&callback="+cb+"&_="+Date.now();
+  document.body.appendChild(sc);
 }
 
 // NOT: Yerel yazdirma (yazdir/pdfYazdir/pdfGonder/printDoc) arayuzden
@@ -1194,7 +1398,7 @@ window.addEventListener("load",function(){
       G("gc"+p).onclick=function(){tikla(p,"g");};
       G("yc"+p).onclick=function(){tikla(p,"y");};
       G("kc"+p).onclick=function(){tikla(p,"k");};
-      G("gs"+p).onclick=function(){gasUret(p);};
+      G("gs"+p).onclick=function(){arPdfUret(p);};
     })(_i);
   }
   G("tgAc").onclick=tgAc;
