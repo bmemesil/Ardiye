@@ -5,202 +5,260 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ardiye">
+<meta name="theme-color" content="#0d2c50">
 <title>Ardiye Hesap Tablosu</title>
 <!-- PDF motoru: önceden yüklenir ki PDF üretimi (iframe) önbellekten anında başlasın -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 <style>
 :root{
-  --bg:#eef2ff;
+  --bg:#f2f4f8;
   --card:#ffffff;
-  --border:#e0e7ff;
-  --border2:#c7d2fe;
-  --shadow:0 2px 8px rgba(79,70,229,.08),0 1px 3px rgba(79,70,229,.05);
-  --shadow-md:0 8px 24px rgba(79,70,229,.12),0 3px 8px rgba(79,70,229,.08);
-  --shadow-lg:0 20px 50px rgba(79,70,229,.2),0 8px 20px rgba(79,70,229,.1);
-  --primary:#4338ca;
-  --primary-light:#6366f1;
-  --primary-bg:#eef2ff;
-  --accent:#dc2626;
-  --accent-light:#ef4444;
-  --accent-bg:#fef2f2;
-  --gold:#d97706;
-  --gold-light:#f59e0b;
-  --gold-bg:#fffbeb;
-  --green:#059669;
-  --green-light:#10b981;
-  --green-bg:#ecfdf5;
-  --text:#1e1b4b;
-  --text2:#4b5563;
-  --muted:#9ca3af;
-  --section:#6366f1;
+  --border:#e5e9f0;
+  --border2:#d6dce6;
+  --line:#edf0f5;
+  --brand:#123a66;
+  --brand-2:#1d5fa6;
+  --brand-tint:#eaf2fc;
+  --primary:#1d5fa6;
+  --primary-light:#2f74c0;
+  --primary-bg:#eaf2fc;
+  --accent:#f2b42c;
+  --gold:#b7791f;
+  --green:#15803d;
+  --green-light:#22a35a;
+  --text:#0f1b2d;
+  --text2:#475467;
+  --muted:#8b95a7;
+  --section:#6b7689;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+  --shadow-md:0 6px 18px rgba(16,24,40,.08),0 2px 6px rgba(16,24,40,.05);
+  --shadow-lg:0 24px 48px rgba(16,24,40,.18),0 8px 16px rgba(16,24,40,.08);
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,'SF Pro Display','Segoe UI',Roboto,Arial,sans-serif;min-height:100vh}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1;line-height:1.35}
+button{font-family:inherit}
+svg.ic{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* HEADER */
-.hdr{background:linear-gradient(135deg,#3730a3 0%,#6366f1 60%,#8b5cf6 100%);padding:20px 16px 22px;border-bottom:none;position:sticky;top:0;z-index:50;box-shadow:0 4px 24px rgba(55,48,163,.4)}
-.hdr-in{display:flex;align-items:center;gap:14px;max-width:520px;margin:0 auto}
-.logo-wrap{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;backdrop-filter:blur(8px)}
-.logo{width:36px;height:36px;object-fit:contain}
-.hdr-texts{}
-.hdr-t{font-size:18px;font-weight:800;letter-spacing:-.3px;color:#ffffff;text-shadow:0 1px 4px rgba(0,0,0,.15)}
-.hdr-s{font-size:10px;color:rgba(255,255,255,.7);margin-top:2px;letter-spacing:.8px;text-transform:uppercase}
-.badge{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.18);color:#fff;font-size:8px;font-weight:700;padding:3px 9px;border-radius:20px;border:1px solid rgba(255,255,255,.3);margin-top:6px;letter-spacing:.8px;text-transform:uppercase}
-.badge::before{content:'';width:5px;height:5px;border-radius:50%;background:#4ade80;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hdr{background:linear-gradient(160deg,#0d2c50 0%,#123a66 55%,#1b4f8a 100%);padding:calc(14px + env(safe-area-inset-top)) 16px 18px;color:#fff}
+.hdr-in{display:flex;align-items:center;gap:12px;max-width:560px;margin:0 auto}
+.logo-wrap{width:44px;height:44px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.logo{width:32px;height:32px;object-fit:contain}
+.hdr-texts{flex:1;min-width:0}
+.hdr-t{font-size:19px;font-weight:700;letter-spacing:-.3px;color:#fff;line-height:1.15}
+.hdr-s{font-size:12px;color:rgba(255,255,255,.68);margin-top:2px;font-weight:500}
+.badge{display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.85);font-size:11px;font-weight:600;margin-top:6px}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.22)}
+.tg-ac{width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.tg-ac svg{width:20px;height:20px}
+.tg-ac:active{background:rgba(255,255,255,.22)}
 
-/* TABS */
-.tabs{display:flex;background:#ffffff;border-bottom:2px solid var(--border);max-width:100%;overflow:hidden;box-shadow:0 2px 8px rgba(79,70,229,.07)}
-.tab{flex:1;padding:14px 4px;text-align:center;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .25s;letter-spacing:.5px;text-transform:uppercase;position:relative;margin-bottom:-2px}
-.tab.on{color:var(--primary-light);border-bottom-color:var(--primary-light)}
-.tab.on::after{content:'';position:absolute;bottom:-2px;left:15%;right:15%;height:2px;background:linear-gradient(90deg,transparent,#8b5cf6,transparent);border-radius:2px}
+/* TABS: yapışkan segment kontrol */
+.tabs{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;margin:0 auto;max-width:560px;background:rgba(242,244,248,.86);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px)}
+.tabs::before{content:'';position:absolute;inset:6px;border-radius:14px;background:#e3e8f0;z-index:-1}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 2px 7px;border-radius:11px;text-align:center;font-size:11px;font-weight:600;color:var(--text2);cursor:pointer;white-space:nowrap;transition:background .25s var(--ease),color .25s var(--ease),box-shadow .25s var(--ease);user-select:none;-webkit-user-select:none}
+.tab svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(16,24,40,.12),0 1px 1px rgba(16,24,40,.04)}
+.tab:active{transform:scale(.97)}
 
 /* PAGES */
-.pg{display:none}.pg.on{display:block}
-.wrap{padding:16px;max-width:520px;margin:0 auto;padding-bottom:36px}
+.pg{display:none}
+.pg.on{display:block;animation:pgIn .32s var(--ease)}
+@keyframes pgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wrap{padding:10px 16px 0;max-width:560px;margin:0 auto;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 /* SECTION HEADER */
-.sec{font-size:9px;font-weight:800;color:var(--section);text-transform:uppercase;letter-spacing:1.5px;margin:0 0 10px 2px;display:flex;align-items:center;gap:8px}
-.sec::before{content:'';width:3px;height:14px;background:linear-gradient(180deg,var(--primary-light),#8b5cf6);border-radius:2px;flex-shrink:0}
-.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.sec{font-size:12px;font-weight:600;color:var(--section);text-transform:uppercase;letter-spacing:.6px;margin:20px 6px 8px}
+.wrap>.sec:first-child{margin-top:12px}
 
 /* CARD */
-.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#6366f1,#8b5cf6,#a78bfa)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:6px;box-shadow:var(--shadow)}
 
 /* INPUTS */
-.f{margin-bottom:12px}
+.f{margin-bottom:14px}
 .f:last-child{margin-bottom:0}
-.f label{display:block;font-size:9px;color:var(--section);margin-bottom:6px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
-.fi{width:100%;background:#f8faff;border:1.5px solid var(--border2);border-radius:12px;padding:13px 14px;color:var(--text);font-size:15px;font-family:inherit;-webkit-appearance:none;transition:all .2s;outline:none}
-.fi:focus{border-color:var(--primary-light);box-shadow:0 0 0 4px rgba(99,102,241,.12);background:#fff}
-.fi::placeholder{color:var(--muted)}
-input[type=date]{color-scheme:light;min-height:49px;-webkit-appearance:none;appearance:none;position:relative;display:block}
-/* iOS Safari: bos ve dolu tarih kutulari ayni gorunsun (giris/cikis tutarli) */
-input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;font-size:15px;line-height:21px}
-input[type=date]::-webkit-datetime-edit{color:var(--text);line-height:21px;padding:0}
-input[type=date]:invalid::-webkit-datetime-edit{color:var(--muted)}
-input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
-/* TARİH SEÇİCİ: yıl/ay seçilince gün ızgarası hep açık, tek dokunuşla biter */
-.ts-btn{display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;min-height:49px}
-.ts-btn .ts-yok{color:var(--muted)}
-.ts-btn svg{width:18px;height:18px;opacity:.55;flex-shrink:0}
-.ts-ov{position:fixed;inset:0;background:rgba(30,27,75,.45);z-index:9000;display:none;align-items:flex-end;justify-content:center}
-.ts-ov.on{display:flex}
-.ts-box{background:#fff;width:100%;max-width:420px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg)}
-@media(min-width:600px){.ts-ov{align-items:center}.ts-box{border-radius:22px}}
-.ts-baslik{font-size:11px;font-weight:800;color:var(--section);letter-spacing:.8px;text-transform:uppercase;margin:0 2px 12px}
-.ts-ust{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.ts-ok{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--border2);background:#f8faff;color:var(--primary);font-size:20px;font-weight:700;cursor:pointer;flex-shrink:0;font-family:inherit}
-.ts-sel{flex:1;min-width:0;height:40px;border-radius:12px;border:1.5px solid var(--border2);background:#f8faff;color:var(--text);font-size:16px;font-weight:700;padding:0 10px;font-family:inherit;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center}
-.ts-gunler,.ts-izgara{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.ts-gunler div{text-align:center;font-size:10px;font-weight:800;color:var(--muted);padding:4px 0;letter-spacing:.5px}
-.ts-izgara button{height:42px;border:none;border-radius:12px;background:transparent;color:var(--text);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
-.ts-izgara button:active{background:var(--primary-bg)}
-.ts-izgara button.bos{visibility:hidden}
-.ts-izgara button.bugun{color:var(--primary-light);font-weight:800;box-shadow:inset 0 0 0 1.5px var(--border2)}
-.ts-izgara button.sec{background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;box-shadow:0 4px 12px rgba(99,102,241,.35)}
-.ts-alt{display:flex;gap:8px;margin-top:12px}
-.ts-alt button{flex:1;height:42px;border-radius:12px;border:1.5px solid var(--border2);background:#f8faff;color:var(--primary);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.f label{display:block;font-size:13px;color:var(--text2);margin:0 2px 6px;font-weight:600}
+.fi{width:100%;background:#f7f9fc;border:1px solid var(--border2);border-radius:12px;padding:12px 14px;color:var(--text);font-size:16px;font-family:inherit;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s,background .2s;outline:none;min-height:48px}
+.fi:focus{border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(29,95,166,.14);background:#fff}
+.fi::placeholder{color:#a3acbb}
+input[type=number].fi{-moz-appearance:textfield}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f2>.f{margin-bottom:14px}
 .f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.f3>.f{margin-bottom:8px}
+@media(max-width:480px){.f3{grid-template-columns:1fr 1fr}.f3>.f:first-child{grid-column:1/-1}}
+
+/* TARİH SEÇİCİ */
+.ts-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;cursor:pointer;font-weight:600;font-variant-numeric:tabular-nums}
+.ts-btn:active{background:#eef3fa}
+.ts-btn .ts-yok{color:#a3acbb;font-weight:500}
+.ts-btn svg{width:18px;height:18px;color:var(--brand-2);opacity:.85;flex-shrink:0}
+.ts-ov{position:fixed;inset:0;background:rgba(10,20,35,.42);z-index:9000;display:none;align-items:flex-end;justify-content:center}
+.ts-ov.on{display:flex;animation:fadeIn .2s ease}
+.ts-box{background:#fff;width:100%;max-width:440px;border-radius:24px 24px 0 0;padding:10px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);animation:sheetUp .32s var(--ease)}
+.ts-box::before{content:'';display:block;width:38px;height:5px;border-radius:3px;background:#d6dce6;margin:0 auto 12px}
+@media(min-width:600px){.ts-ov{align-items:center}.ts-box{border-radius:24px;animation:popIn .25s var(--ease)}.ts-box::before{display:none}}
+.ts-baslik{font-size:17px;font-weight:700;color:var(--text);margin:0 2px 14px}
+.ts-ust{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ts-ok{width:42px;height:42px;border-radius:12px;border:none;background:#f1f4f9;color:var(--brand);font-size:22px;font-weight:600;cursor:pointer;flex-shrink:0;line-height:1}
+.ts-ok:active{background:#e3e9f2}
+.ts-sel{flex:1;min-width:0;height:42px;border-radius:12px;border:none;background:#f1f4f9;color:var(--text);font-size:16px;font-weight:700;padding:0 10px;font-family:inherit;-webkit-appearance:none;appearance:none;text-align:center;text-align-last:center}
+.ts-gunler,.ts-izgara{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.ts-gunler div{text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:6px 0}
+.ts-izgara button{height:44px;border:none;border-radius:50%;background:transparent;color:var(--text);font-size:17px;font-weight:500;cursor:pointer;font-family:inherit;justify-self:center;width:44px;max-width:100%;transition:background .15s}
+.ts-izgara button:active{background:var(--brand-tint)}
+.ts-izgara button.bos{visibility:hidden}
+.ts-izgara button.bugun{color:var(--brand-2);font-weight:700}
+.ts-izgara button.sec{background:var(--brand-2);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(29,95,166,.35)}
+.ts-alt{display:flex;gap:10px;margin-top:14px}
+.ts-alt button{flex:1;height:46px;border-radius:14px;border:none;background:#f1f4f9;color:var(--brand);font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.ts-alt button:active{background:#e3e9f2}
 
 /* GÜN KUTUSU */
-.gunbox{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #fde68a;border-radius:16px;padding:16px 18px;margin:14px 0;display:flex;align-items:center;gap:16px;box-shadow:0 4px 16px rgba(217,119,6,.12)}
-.gun-icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#d97706,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 4px 14px rgba(217,119,6,.4)}
-.gun-lbl{font-size:9px;color:#92400e;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px;font-weight:700}
-.gunval{font-size:38px;font-weight:900;color:var(--gold);line-height:1;text-shadow:0 2px 8px rgba(217,119,6,.2)}
+.gunbox{background:var(--brand-tint);border-radius:14px;padding:12px 14px;margin:0 0 14px;display:flex;align-items:center;gap:12px}
+.gun-icon{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--brand-2);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.gun-icon svg{width:20px;height:20px}
+.gun-lbl{font-size:12px;color:var(--text2);font-weight:600;margin-bottom:1px}
+.gunval{font-size:28px;font-weight:800;color:var(--brand);line-height:1.1;letter-spacing:-.5px}
+.gunval small{font-size:14px;font-weight:600;color:var(--text2);margin-left:5px;letter-spacing:0}
 
 /* HESAPLA */
-.hbtn{width:100%;background:linear-gradient(135deg,#4338ca,#6366f1,#8b5cf6);color:#fff;border:none;border-radius:14px;padding:18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;letter-spacing:.5px;box-shadow:0 8px 24px rgba(99,102,241,.4);transition:all .25s;margin-top:6px;position:relative;overflow:hidden}
-.hbtn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent);pointer-events:none;border-radius:inherit}
-.hbtn:hover{box-shadow:0 12px 32px rgba(99,102,241,.5);transform:translateY(-2px)}
-.hbtn:active{transform:scale(.98);box-shadow:0 4px 12px rgba(99,102,241,.3)}
+.hbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--brand-2);color:#fff;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 6px 16px rgba(29,95,166,.28);transition:transform .15s var(--ease),box-shadow .2s,background .2s;margin-top:2px}
+.hbtn:active{transform:scale(.98);background:#18528f;box-shadow:0 2px 8px rgba(29,95,166,.25)}
 
 /* TARİFE */
-.rr{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
-.rr:last-child{border-bottom:none}
-.rr.on{background:linear-gradient(135deg,#eef2ff,#f5f3ff);border-radius:12px;padding:12px 14px!important;margin:2px -14px;border-bottom:none!important;border:1px solid var(--border2)}
-.rr-name{font-size:13px;font-weight:600;color:var(--text2)}
-.rr-sub{font-size:11px;color:var(--muted);margin-top:2px}
-.rval{font-size:14px;font-weight:800;color:var(--primary-light)}
+.rr{display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border-radius:12px;margin:0 -4px;transition:background .25s}
+.rr+.rr{margin-top:2px}
+.rr.on{background:var(--brand-tint);box-shadow:inset 3px 0 0 var(--brand-2)}
+.rr-name{font-size:15px;font-weight:600;color:var(--text)}
+.rr-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.rr.on .rr-sub{color:var(--text2)}
+.rval{font-size:15px;font-weight:700;color:var(--muted)}
+.rr.on .rval{color:var(--brand)}
 
 /* SERVİS */
-.sr{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
-.sr:last-child{border-bottom:none}
-.sr-name{font-size:13px;font-weight:600;color:var(--text2)}
-.sr-price{font-size:11px;color:var(--muted);margin-top:2px}
-.sr-right{display:flex;align-items:center;gap:10px}
-.sr-val{font-size:13px;font-weight:800;color:var(--text2);min-width:60px;text-align:right}
-.chk{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--border2);background:#f8faff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:18px;color:transparent;flex-shrink:0;transition:all .22s}
-.chk.on{background:linear-gradient(135deg,#4338ca,#6366f1);border-color:transparent;color:white;box-shadow:0 4px 14px rgba(99,102,241,.4)}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);gap:10px}
+.sr:first-child{padding-top:2px}
+.sr:last-child{border-bottom:none;padding-bottom:2px}
+.sr-name{font-size:15px;font-weight:600;color:var(--text)}
+.sr-price{font-size:12.5px;color:var(--muted);margin-top:2px}
+.sr-right{display:flex;align-items:center;gap:12px}
+.sr-val{font-size:14px;font-weight:700;color:var(--text2);min-width:64px;text-align:right}
+/* iOS tarzı anahtar (✓ metni gizli) */
+.chk{position:relative;width:51px;height:31px;border-radius:16px;background:#e1e6ee;cursor:pointer;flex-shrink:0;font-size:0;color:transparent;transition:background .25s var(--ease)}
+.chk::after{content:'';position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.18),0 0 1px rgba(0,0,0,.1);transition:transform .25s var(--ease)}
+.chk.on{background:var(--brand-2)}
+.chk.on::after{transform:translateX(20px)}
 
 /* SONUÇ KARTI */
-@keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-.rc{background:linear-gradient(145deg,#1e1b4b 0%,#312e81 55%,#4338ca 100%);border:none;border-radius:20px;padding:24px;margin-bottom:14px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
-.rc::before{content:'';position:absolute;top:-50px;right:-50px;width:160px;height:160px;border-radius:50%;background:rgba(139,92,246,.18);pointer-events:none}
-.rc::after{content:'';position:absolute;bottom:-40px;left:-40px;width:120px;height:120px;border-radius:50%;background:rgba(99,102,241,.14);pointer-events:none}
-.rc.show{animation:slideUp .45s cubic-bezier(.22,.68,0,1.2)}
-.rc-title{font-size:9px;font-weight:800;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:16px;position:relative;z-index:1}
-.rl{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:13px;position:relative;z-index:1}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 16px 0;margin:20px 0 12px;box-shadow:var(--shadow-md);overflow:hidden;scroll-margin-top:84px}
+.rc.show{animation:slideUp .4s var(--ease)}
+.rc-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--section);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.rl{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .rl:last-child{border-bottom:none}
-.rl span:first-child{color:rgba(255,255,255,.62)}
-.rl span:last-child{font-weight:700;color:#fff}
-.rtot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);position:relative;z-index:1}
-.rtot-lbl{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.rtot-v{font-size:38px;font-weight:900;color:#fbbf24;text-shadow:0 2px 18px rgba(251,191,36,.45)}
+.rl span:first-child{color:var(--text2)}
+.rl span:last-child{font-weight:600;color:var(--text);white-space:nowrap}
+.rtot{display:flex;justify-content:space-between;align-items:center;margin:10px -16px 0;padding:16px;background:linear-gradient(135deg,#0d2c50,#1b4f8a);color:#fff}
+.rtot-lbl{font-size:13px;font-weight:600;color:rgba(255,255,255,.72)}
+.rtot-v{font-size:30px;font-weight:800;color:#fff;letter-spacing:-.5px}
 
 /* BUTON */
 .brow{margin-bottom:14px}
-.btn{width:100%;border:none;border-radius:14px;padding:17px 8px;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;letter-spacing:.4px;transition:all .22s}
+.btn{width:100%;border:none;border-radius:14px;padding:15px 10px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;transition:transform .15s var(--ease),background .2s}
 .btn:active{transform:scale(.98)}
-.bpr{background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;box-shadow:0 6px 20px rgba(99,102,241,.35)}
-.bpr:hover{box-shadow:0 10px 28px rgba(99,102,241,.45);transform:translateY(-1px)}
+.btn:disabled{opacity:.7}
+.bpr{background:#0f1b2d;color:#fff;box-shadow:0 6px 16px rgba(15,27,45,.22)}
+.bpr:active{background:#1d2a3d}
 
-/* İMZA KARTI */
-.imza-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+/* İMZA KARTI (açılır) */
+.imza-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px;box-shadow:var(--shadow);overflow:hidden}
+.imza-card>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.imza-card>summary::-webkit-details-marker{display:none}
+.imza-card .im-ic{width:36px;height:36px;border-radius:10px;background:#f1f4f9;color:var(--brand-2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.imza-card .im-t{flex:1;min-width:0}
+.imza-card .im-t b{display:block;font-size:15px;font-weight:600;color:var(--text)}
+.imza-card .im-t span{display:block;font-size:12.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.imza-card .im-ok{color:var(--muted);transition:transform .25s var(--ease)}
+.imza-card[open] .im-ok{transform:rotate(90deg)}
+.imza-card .im-body{padding:2px 16px 16px;border-top:1px solid var(--line);padding-top:14px;animation:fadeIn .25s ease}
 
-/* OVERLAY */
-#pov{display:none;position:fixed;inset:0;z-index:999;background:rgba(238,242,255,.98);overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* ALT TOPLAM ÇUBUĞU */
+.altbar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:1px solid rgba(16,24,40,.08);transform:translateY(0);transition:transform .3s var(--ease)}
+.altbar-in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.altbar .ab-bil{flex:1;min-width:0;cursor:pointer}
+.altbar .ab-l{font-size:12px;color:var(--muted);font-weight:600}
+.altbar .ab-v{font-size:22px;font-weight:800;color:var(--text);letter-spacing:-.4px;line-height:1.15}
+.altbar .ab-v small{font-size:13px;font-weight:600;color:var(--text2);margin-left:6px;letter-spacing:0}
+.altbar .ab-btn{border:none;border-radius:13px;background:#0f1b2d;color:#fff;font-size:15px;font-weight:700;padding:12px 16px;display:flex;align-items:center;gap:7px;cursor:pointer;flex-shrink:0}
+.altbar .ab-btn:active{transform:scale(.97)}
+.altbar .ab-btn:disabled{opacity:.6}
+body.kaydir-gizle .altbar{transform:translateY(110%)}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes popIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+
+/* OVERLAY (eski yerel yazdırma) */
+#pov{display:none;position:fixed;inset:0;z-index:999;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
 #pov.on{display:block}
-#ptbar{display:flex;gap:8px;padding:14px;background:#ffffff;border-bottom:1px solid var(--border);position:sticky;top:0;box-shadow:var(--shadow)}
-#ptbar button{border:none;border-radius:12px;padding:14px 8px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit;flex:1;letter-spacing:.3px;transition:all .2s}
-#ptbar button:active{transform:scale(.97)}
-.pt-p{background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff;box-shadow:var(--shadow)}
-.pt-s{background:linear-gradient(135deg,var(--green),var(--green-light));color:#fff;box-shadow:var(--shadow)}
-.pt-c{background:#f1f5f9;color:var(--text2);border:1px solid var(--border)}
+#ptbar{display:flex;gap:8px;padding:12px;background:#ffffff;border-bottom:1px solid var(--border);position:sticky;top:0;box-shadow:var(--shadow)}
+#ptbar button{border:none;border-radius:12px;padding:13px 8px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;flex:1}
+.pt-p{background:var(--brand-2);color:#fff}
+.pt-s{background:var(--green);color:#fff}
+.pt-c{background:#f1f4f9;color:var(--text2)}
 #pdoc{background:#fff;color:#111;margin:14px;border-radius:12px;padding:16px;font-family:'Times New Roman',Times,serif;box-shadow:var(--shadow-md)}
 
-.tg-ac{background:none;border:none;color:#fff;font-size:19px;cursor:pointer;padding:4px 8px;opacity:.85}
-.tg-ac:hover{opacity:1}
-.tg-ov{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);z-index:9998;display:none;overflow-y:auto;padding:18px}
-.tg-ov.on{display:block}
-.tg-box{background:#fff;border-radius:20px;max-width:560px;margin:24px auto;padding:22px;box-shadow:0 24px 64px rgba(0,0,0,.35)}
-.tg-t{font-size:15px;font-weight:800;color:#312e81;margin-bottom:4px}
-.tg-alt{font-size:11px;color:#64748b;margin-bottom:16px;line-height:1.5}
-.tg-tbl{width:100%;border-collapse:collapse;margin-bottom:14px}
-.tg-tbl th{font-size:9px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.6px;padding:4px 3px;text-align:center}
-.tg-tbl td{padding:3px}
-.tg-tbl td.tg-ad{font-size:11px;font-weight:700;color:#334155;text-align:left;white-space:nowrap;padding-right:6px}
-.tg-in{width:100%;background:#f8faff;border:1.5px solid #e2e8f0;border-radius:9px;padding:9px 6px;font-size:13px;text-align:center;font-weight:600;color:#0f172a}
-.tg-in:focus{border-color:#6366f1;outline:none;background:#fff}
-.tg-sat{display:flex;gap:10px;margin-bottom:14px}
+/* TARİFE AYARLARI */
+.tg-ov{position:fixed;inset:0;background:rgba(10,20,35,.42);z-index:9998;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(24px,env(safe-area-inset-top)) 0 0}
+.tg-ov.on{display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .2s ease}
+.tg-box{background:#fff;border-radius:24px 24px 0 0;width:100%;max-width:560px;margin:auto auto 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);animation:sheetUp .32s var(--ease)}
+.tg-box::before{content:'';display:block;width:38px;height:5px;border-radius:3px;background:#d6dce6;margin:0 auto 14px}
+@media(min-width:600px){.tg-ov.on{align-items:center;padding:24px}.tg-box{border-radius:24px;margin:auto;animation:popIn .25s var(--ease)}.tg-box::before{display:none}}
+.tg-t{font-size:19px;font-weight:700;color:var(--text);margin-bottom:4px}
+.tg-alt{font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.5}
+.tg-tbl{width:100%;border-collapse:separate;border-spacing:0 6px;margin-bottom:10px}
+.tg-tbl th{font-size:11px;color:var(--muted);font-weight:600;padding:0 3px;text-align:center}
+.tg-tbl td{padding:0 3px}
+.tg-tbl td.tg-ad{font-size:13px;font-weight:600;color:var(--text);text-align:left;white-space:nowrap;padding-right:6px}
+.tg-in{width:100%;background:#f7f9fc;border:1px solid var(--border2);border-radius:10px;padding:10px 6px;font-size:16px;text-align:center;font-weight:600;color:var(--text);font-family:inherit;-webkit-appearance:none;appearance:none}
+.tg-in:focus{border-color:var(--brand-2);outline:none;background:#fff;box-shadow:0 0 0 3px rgba(29,95,166,.14)}
+.tg-sat{display:flex;gap:10px;margin-bottom:12px}
 .tg-sat>div{flex:1}
-.tg-lbl{font-size:9px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
-.tg-btnrow{display:flex;gap:9px;margin-top:6px}
-.tg-btn{flex:1;border:none;border-radius:12px;padding:14px;font-size:13px;font-weight:800;cursor:pointer}
-.tg-kaydet{background:linear-gradient(135deg,#4338ca,#6366f1);color:#fff}
-.tg-kapat{background:#e2e8f0;color:#334155}
-.tg-not{font-size:11px;padding:10px 12px;border-radius:10px;margin-bottom:12px;display:none}
-.tg-not.ok{display:block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
-.tg-not.hata{display:block;background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.tg-lbl{font-size:12px;color:var(--text2);font-weight:600;margin-bottom:5px}
+.tg-btnrow{display:flex;gap:10px;margin-top:8px}
+.tg-btn{flex:1;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.tg-btn:active{transform:scale(.98)}
+.tg-kaydet{background:var(--brand-2);color:#fff}
+.tg-kapat{background:#f1f4f9;color:var(--text2)}
+.tg-not{font-size:13px;padding:10px 12px;border-radius:12px;margin-bottom:12px;display:none}
+.tg-not.ok{display:block;background:#ecfdf3;color:#067647;border:1px solid #abefc6}
+.tg-not.hata{display:block;background:#fef3f2;color:#b42318;border:1px solid #fecdca}
+
+/* ÇIKTI PANELİ */
+.cp-ov{position:fixed;inset:0;background:rgba(10,20,35,.45);z-index:9999;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .2s ease}
+.cp-box{background:#fff;border-radius:24px 24px 0 0;width:100%;max-width:440px;padding:10px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);animation:sheetUp .32s var(--ease)}
+.cp-box::before{content:'';display:block;width:38px;height:5px;border-radius:3px;background:#d6dce6;margin:0 auto 14px}
+@media(min-width:600px){.cp-ov{align-items:center;padding:16px}.cp-box{border-radius:24px;animation:popIn .25s var(--ease)}.cp-box::before{display:none}}
+.cp-bas{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:var(--text);margin-bottom:4px}
+.cp-bas::before{content:'✓';width:28px;height:28px;border-radius:50%;background:#dcfae6;color:#067647;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cp-alt{font-size:13px;color:var(--muted);margin:0 0 12px 38px;word-break:break-all}
+.cp-ars{font-size:12.5px;color:var(--text2);background:#f5f7fa;border-radius:10px;padding:8px 10px;margin:0 0 10px}
+.cp-btn{display:flex;align-items:center;justify-content:center;width:100%;margin:8px 0 0;padding:14px;font-size:16px;font-weight:600;color:#fff;border:none;border-radius:14px;cursor:pointer;font-family:inherit;transition:transform .15s var(--ease)}
+.cp-btn:active{transform:scale(.98)}
+.cp-btn.ikincil{background:#f1f4f9!important;color:var(--text)!important}
+
 @media print{
-  .tg-ac,.tg-ov{display:none !important}
+  .tg-ac,.tg-ov,.altbar{display:none !important}
   body>*:not(#pov){display:none!important}
   #pov{display:block!important;position:static!important;background:white!important;overflow:visible!important}
   #ptbar{display:none!important}
   #pdoc{margin:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
 }
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -220,15 +278,15 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
     <div class="hdr-texts">
       <div class="hdr-t">Ardiye Hesap</div>
       <div class="hdr-s">T.C. Ticaret Bakanlığı</div>
-      <div class="badge">Çevrimdışı Çalışır</div>
+      <div class="badge">Çevrimdışı çalışır</div>
     </div>
-    <button class="tg-ac" id="tgAc" title="Tarife Ayarları">⚙</button>
+    <button class="tg-ac" id="tgAc" title="Tarife Ayarları" aria-label="Tarife Ayarları"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   </div>
 </div>
 
 <div class="tg-ov" id="tgOv">
   <div class="tg-box">
-    <div class="tg-t">⚙ Tarife Ayarları</div>
+    <div class="tg-t">Tarife Ayarları</div>
     <div class="tg-alt">Bakanlık fiyatları güncellediğinde buradan girin. Kaydettiğinizde hem bu program hem GümrükPortal yeni fiyatları kullanır. Hesaplamada <b>çıkış tarihinin yılına</b> ait tarife uygulanır.</div>
     <div class="tg-not" id="tgNot"></div>
     <div class="tg-sat">
@@ -257,27 +315,29 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="tabs">
-  <div class="tab on" id="t0">🏗 Açık Ardiye</div>
-  <div class="tab" id="t1">🏭 3 Ton Üzeri</div>
-  <div class="tab" id="t2">🏠 Kapalı Ardiye</div>
-  <div class="tab" id="t3">🧳 Yolcu</div>
+  <div class="tab on" id="t0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Açık Ardiye</span></div>
+  <div class="tab" id="t1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span>3 Ton Üzeri</span></div>
+  <div class="tab" id="t2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-8h10v8M7 17h10"/></svg><span>Kapalı Ardiye</span></div>
+  <div class="tab" id="t3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Yolcu</span></div>
 </div>
 
 <div class="pg on" id="pg0"><div class="wrap">
 
 <div class="sec">Tarih & Araç</div>
 <div class="card">
-  <div class="f"><label>Giriş Tarihi</label><input type="hidden" id="gi0" class="ts-src"></div>
-  <div class="f"><label>Çıkış Tarihi</label><input type="hidden" id="ci0" class="ts-src"></div>
+  <div class="f2">
+    <div class="f"><label>Giriş Tarihi</label><input type="hidden" id="gi0" class="ts-src"></div>
+    <div class="f"><label>Çıkış Tarihi</label><input type="hidden" id="ci0" class="ts-src"></div>
+  </div>
   <div class="gunbox">
-    <div class="gun-icon">📅</div>
+    <div class="gun-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
     <div>
-      <div class="gun-lbl">Toplam Gün (giriş dahil)</div>
-      <div class="gunval" id="gn0">0</div>
+      <div class="gun-lbl">Toplam gün (giriş dahil)</div>
+      <div class="gunval"><span id="gn0">0</span><small>gün</small></div>
     </div>
   </div>
   <div class="f"><label>Araç Adedi</label><input class="fi" type="number" id="ad0" value="1" min="1"></div>
-  <button class="hbtn" id="hb0">⟳ &nbsp;HESAPLA</button>
+  <button class="hbtn" id="hb0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></svg>Hesapla</button>
 </div>
 
 <div class="sec">Müşteri</div>
@@ -328,7 +388,9 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="sec">İmza Bilgileri</div>
-<div class="imza-card">
+<details class="imza-card">
+  <summary><span class="im-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="im-t"><b>Düzenleyen ve tahsilatı yapan</b><span class="im-ozet" id="imo0">Ali Yüksel · Damla Koç</span></span><svg class="ic im-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></summary>
+  <div class="im-body">
   <div class="f2">
     <div class="f"><label>Düzenleyen Ad Soyad</label><input class="fi" type="text" id="dz0" value="Ali Yüksel"></div>
     <div class="f"><label>Düzenleyen Unvan</label><input class="fi" type="text" id="du0" value="Ambar Memuru"></div>
@@ -337,10 +399,11 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
     <div class="f"><label>Tahsilat Yapan Ad Soyad</label><input class="fi" type="text" id="tz0" value="Damla Koç"></div>
     <div class="f"><label>Tahsilat Yapan Unvan</label><input class="fi" type="text" id="tu0" value="Satış Memuru"></div>
   </div>
-</div>
+  </div>
+</details>
 
 <div class="rc" id="rc0">
-  <div class="rc-title">💰 Hesaplama Sonucu</div>
+  <div class="rc-title">Hesaplama Sonucu</div>
   <div id="bd0"><div style="color:var(--muted);font-size:13px;text-align:center;padding:8px 0">Henüz hesaplanmadı</div></div>
   <div class="rtot">
     <div class="rtot-lbl">Genel Toplam</div>
@@ -349,7 +412,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="brow">
-  <button class="btn bpr" id="gs0" style="background:#0f766e;border-color:#0f766e">📄 &nbsp;PDF Oluştur (Resmî Şablon)</button>
+  <button class="btn bpr" id="gs0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>PDF Oluştur (Resmî Şablon)</button>
 </div>
 
 </div></div>
@@ -358,17 +421,19 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 
 <div class="sec">Tarih & Araç</div>
 <div class="card">
-  <div class="f"><label>Giriş Tarihi</label><input type="hidden" id="gi1" class="ts-src"></div>
-  <div class="f"><label>Çıkış Tarihi</label><input type="hidden" id="ci1" class="ts-src"></div>
+  <div class="f2">
+    <div class="f"><label>Giriş Tarihi</label><input type="hidden" id="gi1" class="ts-src"></div>
+    <div class="f"><label>Çıkış Tarihi</label><input type="hidden" id="ci1" class="ts-src"></div>
+  </div>
   <div class="gunbox">
-    <div class="gun-icon">📅</div>
+    <div class="gun-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
     <div>
-      <div class="gun-lbl">Toplam Gün (giriş dahil)</div>
-      <div class="gunval" id="gn1">0</div>
+      <div class="gun-lbl">Toplam gün (giriş dahil)</div>
+      <div class="gunval"><span id="gn1">0</span><small>gün</small></div>
     </div>
   </div>
   <div class="f"><label>Araç Adedi</label><input class="fi" type="number" id="ad1" value="1" min="1"></div>
-  <button class="hbtn" id="hb1">⟳ &nbsp;HESAPLA</button>
+  <button class="hbtn" id="hb1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></svg>Hesapla</button>
 </div>
 
 <div class="sec">Müşteri</div>
@@ -419,7 +484,9 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="sec">İmza Bilgileri</div>
-<div class="imza-card">
+<details class="imza-card">
+  <summary><span class="im-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="im-t"><b>Düzenleyen ve tahsilatı yapan</b><span class="im-ozet" id="imo1">Ali Yüksel · Damla Koç</span></span><svg class="ic im-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></summary>
+  <div class="im-body">
   <div class="f2">
     <div class="f"><label>Düzenleyen Ad Soyad</label><input class="fi" type="text" id="dz1" value="Ali Yüksel"></div>
     <div class="f"><label>Düzenleyen Unvan</label><input class="fi" type="text" id="du1" value="Ambar Memuru"></div>
@@ -428,10 +495,11 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
     <div class="f"><label>Tahsilat Yapan Ad Soyad</label><input class="fi" type="text" id="tz1" value="Damla Koç"></div>
     <div class="f"><label>Tahsilat Yapan Unvan</label><input class="fi" type="text" id="tu1" value="Satış Memuru"></div>
   </div>
-</div>
+  </div>
+</details>
 
 <div class="rc" id="rc1">
-  <div class="rc-title">💰 Hesaplama Sonucu</div>
+  <div class="rc-title">Hesaplama Sonucu</div>
   <div id="bd1"><div style="color:var(--muted);font-size:13px;text-align:center;padding:8px 0">Henüz hesaplanmadı</div></div>
   <div class="rtot">
     <div class="rtot-lbl">Genel Toplam</div>
@@ -440,7 +508,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="brow">
-  <button class="btn bpr" id="gs1" style="background:#0f766e;border-color:#0f766e">📄 &nbsp;PDF Oluştur (Resmî Şablon)</button>
+  <button class="btn bpr" id="gs1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>PDF Oluştur (Resmî Şablon)</button>
 </div>
 
 </div></div>
@@ -449,17 +517,19 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 
 <div class="sec">Tarih & Araç</div>
 <div class="card">
-  <div class="f"><label>Giriş Tarihi</label><input type="hidden" id="gi2" class="ts-src"></div>
-  <div class="f"><label>Çıkış Tarihi</label><input type="hidden" id="ci2" class="ts-src"></div>
+  <div class="f2">
+    <div class="f"><label>Giriş Tarihi</label><input type="hidden" id="gi2" class="ts-src"></div>
+    <div class="f"><label>Çıkış Tarihi</label><input type="hidden" id="ci2" class="ts-src"></div>
+  </div>
   <div class="gunbox">
-    <div class="gun-icon">📅</div>
+    <div class="gun-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
     <div>
-      <div class="gun-lbl">Toplam Gün (giriş dahil)</div>
-      <div class="gunval" id="gn2">0</div>
+      <div class="gun-lbl">Toplam gün (giriş dahil)</div>
+      <div class="gunval"><span id="gn2">0</span><small>gün</small></div>
     </div>
   </div>
   <div class="f"><label>Araç Adedi</label><input class="fi" type="number" id="ad2" value="1" min="1"></div>
-  <button class="hbtn" id="hb2">⟳ &nbsp;HESAPLA</button>
+  <button class="hbtn" id="hb2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></svg>Hesapla</button>
 </div>
 
 <div class="sec">Müşteri</div>
@@ -510,7 +580,9 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="sec">İmza Bilgileri</div>
-<div class="imza-card">
+<details class="imza-card">
+  <summary><span class="im-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="im-t"><b>Düzenleyen ve tahsilatı yapan</b><span class="im-ozet" id="imo2">Ali Yüksel · Damla Koç</span></span><svg class="ic im-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></summary>
+  <div class="im-body">
   <div class="f2">
     <div class="f"><label>Düzenleyen Ad Soyad</label><input class="fi" type="text" id="dz2" value="Ali Yüksel"></div>
     <div class="f"><label>Düzenleyen Unvan</label><input class="fi" type="text" id="du2" value="Ambar Memuru"></div>
@@ -519,10 +591,11 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
     <div class="f"><label>Tahsilat Yapan Ad Soyad</label><input class="fi" type="text" id="tz2" value="Damla Koç"></div>
     <div class="f"><label>Tahsilat Yapan Unvan</label><input class="fi" type="text" id="tu2" value="Satış Memuru"></div>
   </div>
-</div>
+  </div>
+</details>
 
 <div class="rc" id="rc2">
-  <div class="rc-title">💰 Hesaplama Sonucu</div>
+  <div class="rc-title">Hesaplama Sonucu</div>
   <div id="bd2"><div style="color:var(--muted);font-size:13px;text-align:center;padding:8px 0">Henüz hesaplanmadı</div></div>
   <div class="rtot">
     <div class="rtot-lbl">Genel Toplam</div>
@@ -531,7 +604,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="brow">
-  <button class="btn bpr" id="gs2" style="background:#0f766e;border-color:#0f766e">📄 &nbsp;PDF Oluştur (Resmî Şablon)</button>
+  <button class="btn bpr" id="gs2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>PDF Oluştur (Resmî Şablon)</button>
 </div>
 
 </div></div>
@@ -540,17 +613,19 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 
 <div class="sec">Tarih & Araç</div>
 <div class="card">
-  <div class="f"><label>Giriş Tarihi</label><input type="hidden" id="gi3" class="ts-src"></div>
-  <div class="f"><label>Çıkış Tarihi</label><input type="hidden" id="ci3" class="ts-src"></div>
+  <div class="f2">
+    <div class="f"><label>Giriş Tarihi</label><input type="hidden" id="gi3" class="ts-src"></div>
+    <div class="f"><label>Çıkış Tarihi</label><input type="hidden" id="ci3" class="ts-src"></div>
+  </div>
   <div class="gunbox">
-    <div class="gun-icon">📅</div>
+    <div class="gun-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
     <div>
-      <div class="gun-lbl">Toplam Gün (giriş dahil)</div>
-      <div class="gunval" id="gn3">0</div>
+      <div class="gun-lbl">Toplam gün (giriş dahil)</div>
+      <div class="gunval"><span id="gn3">0</span><small>gün</small></div>
     </div>
   </div>
   <div class="f"><label>Araç Adedi</label><input class="fi" type="number" id="ad3" value="1" min="1"></div>
-  <button class="hbtn" id="hb3">⟳ &nbsp;HESAPLA</button>
+  <button class="hbtn" id="hb3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></svg>Hesapla</button>
 </div>
 
 <div class="sec">Müşteri</div>
@@ -601,7 +676,9 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="sec">İmza Bilgileri</div>
-<div class="imza-card">
+<details class="imza-card">
+  <summary><span class="im-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span class="im-t"><b>Düzenleyen ve tahsilatı yapan</b><span class="im-ozet" id="imo3">Ali Yüksel · Damla Koç</span></span><svg class="ic im-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></summary>
+  <div class="im-body">
   <div class="f2">
     <div class="f"><label>Düzenleyen Ad Soyad</label><input class="fi" type="text" id="dz3" value="Ali Yüksel"></div>
     <div class="f"><label>Düzenleyen Unvan</label><input class="fi" type="text" id="du3" value="Ambar Memuru"></div>
@@ -610,10 +687,11 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
     <div class="f"><label>Tahsilat Yapan Ad Soyad</label><input class="fi" type="text" id="tz3" value="Damla Koç"></div>
     <div class="f"><label>Tahsilat Yapan Unvan</label><input class="fi" type="text" id="tu3" value="Satış Memuru"></div>
   </div>
-</div>
+  </div>
+</details>
 
 <div class="rc" id="rc3">
-  <div class="rc-title">💰 Hesaplama Sonucu</div>
+  <div class="rc-title">Hesaplama Sonucu</div>
   <div id="bd3"><div style="color:var(--muted);font-size:13px;text-align:center;padding:8px 0">Henüz hesaplanmadı</div></div>
   <div class="rtot">
     <div class="rtot-lbl">Genel Toplam</div>
@@ -622,7 +700,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:.55}
 </div>
 
 <div class="brow">
-  <button class="btn bpr" id="gs3" style="background:#0f766e;border-color:#0f766e">📄 &nbsp;PDF Oluştur (Resmî Şablon)</button>
+  <button class="btn bpr" id="gs3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>PDF Oluştur (Resmî Şablon)</button>
 </div>
 
 </div></div>
@@ -1037,26 +1115,24 @@ function ciktiPaneli(res){
   var gorLink   = blobUrl || ((res.pdfUrl&&res.pdfUrl.indexOf("HATA:")!==0)?res.pdfUrl:"");
 
   var ov=document.createElement("div");
-  ov.style.cssText="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);"
-    +"z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px";
+  ov.className="cp-ov";
   var kt=document.createElement("div");
-  kt.style.cssText="background:#fff;border-radius:14px;max-width:380px;width:100%;"
-    +"padding:18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3)";
+  kt.className="cp-box";
   ov.appendChild(kt);
 
   var bas=document.createElement("div");
-  bas.style.cssText="font-size:16px;font-weight:700;margin-bottom:2px;color:#111";
+  bas.className="cp-bas";
   bas.textContent="Çıktı hazır";
   kt.appendChild(bas);
   var alt=document.createElement("div");
-  alt.style.cssText="font-size:12px;color:#666;margin-bottom:14px;word-break:break-all";
+  alt.className="cp-alt";
   alt.textContent=ad;
   kt.appendChild(alt);
   if(res.arsivDurumId){
     // Drive yedeği arka planda sürer; durumu burada güncellenir, kullanıcı beklemez
     var ars=document.createElement("div");
     ars.id=res.arsivDurumId;
-    ars.style.cssText="font-size:12px;color:#666;margin:-8px 0 10px";
+    ars.className="cp-ars";
     ars.textContent="☁ Drive yedeği arka planda gönderiliyor…";
     kt.appendChild(ars);
   }
@@ -1070,14 +1146,14 @@ function ciktiPaneli(res){
   function buton(yazi,renk,islev){
     var b=document.createElement("button");
     b.type="button"; b.textContent=yazi;
-    b.style.cssText="display:block;width:100%;margin:8px 0;padding:13px;font-size:15px;"
-      +"font-weight:600;color:#fff;background:"+renk+";border:none;border-radius:9px;cursor:pointer";
+    b.className="cp-btn"+(renk==="ikincil"?" ikincil":"");
+    if(renk!=="ikincil") b.style.background=renk;
     b.onclick=islev;
     kt.appendChild(b);
   }
 
   if(indirLink){
-    buton("📄  PDF'i İndir","#1a7f37",function(){
+    buton("PDF'i İndir","#1d5fa6",function(){
       var a=document.createElement("a");
       a.href=indirLink; a.download=ad; a.rel="noopener";
       if(!blobUrl) a.target="_blank";
@@ -1085,17 +1161,17 @@ function ciktiPaneli(res){
     });
   }
   if(dosya && navigator.canShare && navigator.canShare({files:[dosya]})){
-    buton("📤  Paylaş / Yazdır","#0b62d0",function(){
+    buton("Paylaş / Yazdır","#0f1b2d",function(){
       navigator.share({files:[dosya],title:ad}).catch(function(){});
     });
   }
   if(gorLink){
-    buton("👁  PDF'i Görüntüle","#5a4ad1",function(){ window.open(gorLink,"_blank"); });
+    buton("PDF'i Görüntüle","ikincil",function(){ window.open(gorLink,"_blank"); });
   }
   if(res.excelUrl){
-    buton("📊  Excel'i Aç","#0f7d6b",function(){ window.open(res.excelUrl,"_blank"); });
+    buton("Excel'i Aç","ikincil",function(){ window.open(res.excelUrl,"_blank"); });
   }
-  buton("Kapat","#8a8f98",kapatPanel);
+  buton("Kapat","ikincil",kapatPanel);
 
   ov.onclick=function(e){ if(e.target===ov) kapatPanel(); };
   document.body.appendChild(ov);
@@ -1611,6 +1687,37 @@ signInAnonymously(auth).then(dinle).catch(function(e){
       set:function(v){desc.set.call(inp,v);goster();}});
     goster();
     btn.addEventListener("click",function(){ac(inp);});
+  });
+})();
+</script>
+<div class="altbar" id="altbar"><div class="altbar-in">
+  <div class="ab-bil" id="abBil" role="button" aria-label="Hesaplama sonucuna git"><div class="ab-l" id="abL">Genel toplam</div><div class="ab-v"><span id="abT">— ₺</span><small id="abG">0 gün</small></div></div>
+  <button class="ab-btn" id="abPdf" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>PDF</button>
+</div></div>
+<script>
+/* ══ ALT TOPLAM ÇUBUĞU ══════════════════════════════════════════════
+   Açık sekmenin gün sayısını ve genel toplamını ekranın altında gösterir.
+   Hesaplamaya dokunmaz: değerleri sonuç kartından okur. */
+(function(){
+  var ADLAR=["Açık Ardiye","3 Ton Üzeri","Kapalı Ardiye","Yolcu"];
+  function guncelle(){
+    var p=CUR||0;
+    G("abT").textContent=G("tt"+p).textContent;
+    G("abG").textContent=G("gn"+p).textContent+" gün";
+    G("abL").textContent="Genel toplam · "+ADLAR[p];
+    for(var i=0;i<4;i++){
+      var dz=G("dz"+i),tz=G("tz"+i),o=G("imo"+i);
+      if(o) o.textContent=[(dz.value||"").trim(),(tz.value||"").trim()].filter(Boolean).join(" · ")||"Girilmedi";
+    }
+  }
+  var _hesapla=window.hesapla, _sekme=window.sekme;
+  window.hesapla=function(){ var r=_hesapla.apply(this,arguments); try{guncelle();}catch(e){} return r; };
+  window.sekme=function(){ var r=_sekme.apply(this,arguments); try{guncelle();}catch(e){} return r; };
+  window.addEventListener("load",function(){
+    for(var i=0;i<4;i++)["dz","tz"].forEach(function(k){ G(k+i).addEventListener("input",guncelle); });
+    G("abBil").onclick=function(){ G("rc"+(CUR||0)).scrollIntoView({behavior:"smooth",block:"start"}); };
+    G("abPdf").onclick=function(){ G("gs"+(CUR||0)).click(); };
+    guncelle();
   });
 })();
 </script>
