@@ -362,7 +362,7 @@ body.kaydir-gizle .altbar{transform:translateY(110%)}
     </div>
     <div class="sr-right">
       <span class="sr-val" id="gu0">0 ₺</span>
-      <div class="chk" id="gc0"></div>
+      <div class="chk" id="gc0" role="switch" aria-checked="false" tabindex="0"></div>
     </div>
   </div>
   <div class="sr">
@@ -372,7 +372,7 @@ body.kaydir-gizle .altbar{transform:translateY(110%)}
     </div>
     <div class="sr-right">
       <span class="sr-val" id="yu0">0 ₺</span>
-      <div class="chk" id="yc0"></div>
+      <div class="chk" id="yc0" role="switch" aria-checked="false" tabindex="0"></div>
     </div>
   </div>
   <div class="sr">
@@ -382,7 +382,7 @@ body.kaydir-gizle .altbar{transform:translateY(110%)}
     </div>
     <div class="sr-right">
       <span class="sr-val" id="kd0">0 ₺</span>
-      <div class="chk" id="kc0"></div>
+      <div class="chk" id="kc0" role="switch" aria-checked="false" tabindex="0"></div>
     </div>
   </div>
 </div>
@@ -458,7 +458,7 @@ body.kaydir-gizle .altbar{transform:translateY(110%)}
     </div>
     <div class="sr-right">
       <span class="sr-val" id="gu1">0 ₺</span>
-      <div class="chk" id="gc1"></div>
+      <div class="chk" id="gc1" role="switch" aria-checked="false" tabindex="0"></div>
     </div>
   </div>
   <div class="sr">
@@ -468,7 +468,7 @@ body.kaydir-gizle .altbar{transform:translateY(110%)}
     </div>
     <div class="sr-right">
       <span class="sr-val" id="yu1">0 ₺</span>
-      <div class="chk" id="yc1"></div>
+      <div class="chk" id="yc1" role="switch" aria-checked="false" tabindex="0"></div>
     </div>
   </div>
   <div class="sr">
@@ -478,7 +478,7 @@ body.kaydir-gizle .altbar{transform:translateY(110%)}
     </div>
     <div class="sr-right">
       <span class="sr-val" id="kd1">0 ₺</span>
-      <div class="chk" id="kc1"></div>
+      <div class="chk" id="kc1" role="switch" aria-checked="false" tabindex="0"></div>
     </div>
   </div>
 </div>
@@ -554,7 +554,7 @@ body.kaydir-gizle .altbar{transform:translateY(110%)}
     </div>
     <div class="sr-right">
       <span class="sr-val" id="gu2">0 ₺</span>
-      <div class="chk" id="gc2"></div>
+      <div class="chk" id="gc2" role="switch" aria-checked="false" tabindex="0"></div>
     </div>
   </div>
   <div class="sr">
@@ -564,7 +564,7 @@ body.kaydir-gizle .altbar{transform:translateY(110%)}
     </div>
     <div class="sr-right">
       <span class="sr-val" id="yu2">0 ₺</span>
-      <div class="chk" id="yc2"></div>
+      <div class="chk" id="yc2" role="switch" aria-checked="false" tabindex="0"></div>
     </div>
   </div>
   <div class="sr">
@@ -574,7 +574,7 @@ body.kaydir-gizle .altbar{transform:translateY(110%)}
     </div>
     <div class="sr-right">
       <span class="sr-val" id="kd2">0 ₺</span>
-      <div class="chk" id="kc2"></div>
+      <div class="chk" id="kc2" role="switch" aria-checked="false" tabindex="0"></div>
     </div>
   </div>
 </div>
@@ -650,7 +650,7 @@ body.kaydir-gizle .altbar{transform:translateY(110%)}
     </div>
     <div class="sr-right">
       <span class="sr-val" id="gu3">0 ₺</span>
-      <div class="chk" id="gc3"></div>
+      <div class="chk" id="gc3" role="switch" aria-checked="false" tabindex="0"></div>
     </div>
   </div>
   <div class="sr">
@@ -660,7 +660,7 @@ body.kaydir-gizle .altbar{transform:translateY(110%)}
     </div>
     <div class="sr-right">
       <span class="sr-val" id="yu3">0 ₺</span>
-      <div class="chk" id="yc3"></div>
+      <div class="chk" id="yc3" role="switch" aria-checked="false" tabindex="0"></div>
     </div>
   </div>
   <div class="sr">
@@ -670,7 +670,7 @@ body.kaydir-gizle .altbar{transform:translateY(110%)}
     </div>
     <div class="sr-right">
       <span class="sr-val" id="kd3">0 ₺</span>
-      <div class="chk" id="kc3"></div>
+      <div class="chk" id="kc3" role="switch" aria-checked="false" tabindex="0"></div>
     </div>
   </div>
 </div>
@@ -1708,6 +1708,7 @@ signInAnonymously(auth).then(dinle).catch(function(e){
     for(var i=0;i<4;i++){
       var dz=G("dz"+i),tz=G("tz"+i),o=G("imo"+i);
       if(o) o.textContent=[(dz.value||"").trim(),(tz.value||"").trim()].filter(Boolean).join(" · ")||"Girilmedi";
+      ["gc","yc","kc"].forEach(function(k){ var c=G(k+i); if(c) c.setAttribute("aria-checked",/on/.test(c.className)?"true":"false"); });
     }
   }
   var _hesapla=window.hesapla, _sekme=window.sekme;
@@ -1717,6 +1718,9 @@ signInAnonymously(auth).then(dinle).catch(function(e){
     for(var i=0;i<4;i++)["dz","tz"].forEach(function(k){ G(k+i).addEventListener("input",guncelle); });
     G("abBil").onclick=function(){ G("rc"+(CUR||0)).scrollIntoView({behavior:"smooth",block:"start"}); };
     G("abPdf").onclick=function(){ G("gs"+(CUR||0)).click(); };
+    Array.prototype.forEach.call(document.querySelectorAll(".chk"),function(c){
+      c.addEventListener("keydown",function(e){ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); c.click(); } });
+    });
     guncelle();
   });
 })();
